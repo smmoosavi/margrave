@@ -1,5 +1,5 @@
-import { AppContext } from '../app/app-context';
-import { Message } from '../message/message';
+import type { AppContext } from '../app/app-context.ts';
+import type { Message } from '../message/message.ts';
 
 export interface Store {
   addBorders(ctx: AppContext, borders: string[]): void;

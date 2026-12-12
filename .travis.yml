@@ -6,15 +6,14 @@ before_install:
   - export PATH="$HOME/.bun/bin:$PATH"
   - test "$(bun --version)" = "$(cat .bun-version)"
 install:
-  - npm install --global codecov pnpm@11.17.0
+  - npm install --global pnpm@11.17.0
   - pnpm install --frozen-lockfile
 script:
   - pnpm lint
   - pnpm format:check
-  - pnpm test --coverage --verbose
+  - pnpm test
   - pnpm build
   - git diff --exit-code --name-only
-  - codecov
 deploy:
   provider: npm
   email: se.mo.moosavi@gmail.com

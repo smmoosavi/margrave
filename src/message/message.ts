@@ -1,5 +1,5 @@
-import { DependenciesContext } from '../dependencies/dependencies-context';
-import { FileContext } from '../files/file-context';
+import type { DependenciesContext } from '../dependencies/dependencies-context.ts';
+import type { FileContext } from '../files/file-context.ts';
 
 export interface InvalidBorderImportMessage {
   type: 'invalid-border-import';

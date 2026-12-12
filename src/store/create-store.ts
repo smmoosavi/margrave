@@ -1,7 +1,7 @@
-import { AppContext } from '../app/app-context';
-import { Message } from '../message/message';
-import { createStateHolder } from './state-holder';
-import { Store } from './store';
+import type { AppContext } from '../app/app-context.ts';
+import type { Message } from '../message/message.ts';
+import { createStateHolder } from './state-holder.ts';
+import type { Store } from './store.ts';
 
 interface State {
   roots: string[];

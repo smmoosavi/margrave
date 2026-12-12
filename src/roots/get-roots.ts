@@ -1,5 +1,5 @@
 import glob from 'glob';
-import { AppContext } from '../app/app-context';
+import type { AppContext } from '../app/app-context.ts';
 
 export function getRoots(ctx: AppContext) {
   const { root, nodePath } = ctx;

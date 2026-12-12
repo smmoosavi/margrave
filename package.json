@@ -17,12 +17,12 @@
     "build": "bun run build.ts",
     "build:doc": "libton-script doc",
     "toc": "markdown-toc -i README.md",
-    "test": "libton-script test --coverage --verbose",
+    "test": "node --test \"src/**/*.test.ts\"",
     "lint": "oxlint --deny-warnings",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
-    "validate": "pnpm lint && pnpm format:check && pnpm test",
-    "prepublishOnly": "pnpm validate && pnpm build",
+    "validate": "pnpm lint && pnpm format:check && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm validate",
     "release": "standard-version",
     "prepack": "pnpm build"
   },
@@ -30,13 +30,10 @@
     "@commitlint/cli": "^9.1.2",
     "@commitlint/config-conventional": "^9.1.2",
     "@types/glob": "^7.1.3",
-    "@types/jest": "26.0.10",
-    "@types/mock-fs": "^4.10.0",
     "husky": "4.2.5",
     "libton-script": "0.12.7",
     "lint-staged": "10.2.11",
     "markdown-toc": "^1.2.0",
-    "mock-fs": "^5.5.0",
     "oxlint": "^1.97.0",
     "standard-version": "^9.0.0"
   },
@@ -48,5 +45,6 @@
   "packageManager": "pnpm@11.17.0",
   "engines": {
     "node": ">=24"
-  }
+  },
+  "type": "module"
 }

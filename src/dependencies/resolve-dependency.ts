@@ -1,5 +1,5 @@
 import path from 'path';
-import { DependenciesContext } from './dependencies-context';
+import type { DependenciesContext } from './dependencies-context.ts';
 
 export function resolveDependency(ctx: DependenciesContext) {
   if (ctx.dependency.startsWith('.')) {

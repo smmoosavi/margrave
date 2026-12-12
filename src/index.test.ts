@@ -1,7 +1,9 @@
-import { margrave } from './index';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { margrave } from './index.ts';
 
 describe('margrave', () => {
   it('should be defined', () => {
-    expect(margrave).toBeDefined();
+    assert.equal(typeof margrave, 'function');
   });
 });

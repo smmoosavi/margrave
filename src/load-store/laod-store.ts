@@ -1,13 +1,13 @@
-import { AppContext } from '../app/app-context';
-import { getBorders } from '../borders/get-borders';
-import { checkDependency } from '../check/check-dependency';
-import { checkFile } from '../check/check-file';
-import { getDependencyContext } from '../dependencies/get-dependency-context';
-import { getFileDependencies } from '../dependencies/get-file-dependencies';
-import { getFileContext } from '../files/get-file-context';
-import { getTsFiles } from '../files/get-ts-files';
-import { getRoots } from '../roots/get-roots';
-import { Store } from '../store/store';
+import type { AppContext } from '../app/app-context.ts';
+import { getBorders } from '../borders/get-borders.ts';
+import { checkDependency } from '../check/check-dependency.ts';
+import { checkFile } from '../check/check-file.ts';
+import { getDependencyContext } from '../dependencies/get-dependency-context.ts';
+import { getFileDependencies } from '../dependencies/get-file-dependencies.ts';
+import { getFileContext } from '../files/get-file-context.ts';
+import { getTsFiles } from '../files/get-ts-files.ts';
+import { getRoots } from '../roots/get-roots.ts';
+import type { Store } from '../store/store.ts';
 
 export function loadStore(ctx: AppContext, store: Store) {
   const borders = getBorders(ctx);

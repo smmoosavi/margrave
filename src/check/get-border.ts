@@ -1,5 +1,5 @@
-import { FileContext } from '../files/file-context';
-import { Store } from '../store/store';
+import type { FileContext } from '../files/file-context.ts';
+import type { Store } from '../store/store.ts';
 
 export function getBorder(store: Store, ctx: FileContext): string | null {
   const xs = ctx.filePath.split('/');

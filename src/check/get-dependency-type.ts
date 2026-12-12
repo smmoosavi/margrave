@@ -1,6 +1,6 @@
-import { DependenciesContext } from '../dependencies/dependencies-context';
-import { getDependencyRoot } from '../dependencies/get-dependency-root';
-import { Store } from '../store/store';
+import type { DependenciesContext } from '../dependencies/dependencies-context.ts';
+import { getDependencyRoot } from '../dependencies/get-dependency-root.ts';
+import type { Store } from '../store/store.ts';
 
 export type DependencyType = 'external' | 'absolute' | 'relative';
 

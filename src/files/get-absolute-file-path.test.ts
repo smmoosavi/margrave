@@ -1,6 +1,8 @@
-import { getAppContext } from '../app/get-app-context';
-import { getAbsoluteFilePath } from './get-absolute-file-path';
-import { getFileContext } from './get-file-context';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { getAppContext } from '../app/get-app-context.ts';
+import { getAbsoluteFilePath } from './get-absolute-file-path.ts';
+import { getFileContext } from './get-file-context.ts';
 
 describe('get-absolute-file-path', () => {
   it('should returns full file path', () => {
@@ -9,7 +11,7 @@ describe('get-absolute-file-path', () => {
       'src/index.ts',
     );
     const filePath = getAbsoluteFilePath(ctx);
-    expect(filePath).toBe('/path-to-project/src/index.ts');
+    assert.equal(filePath, '/path-to-project/src/index.ts');
   });
   describe('without root', () => {
     it('should returns full file path', () => {
@@ -18,7 +20,7 @@ describe('get-absolute-file-path', () => {
         'index.ts',
       );
       const filePath = getAbsoluteFilePath(ctx);
-      expect(filePath).toBe('/path-to-project/index.ts');
+      assert.equal(filePath, '/path-to-project/index.ts');
     });
   });
 });

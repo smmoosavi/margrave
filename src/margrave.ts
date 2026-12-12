@@ -1,7 +1,7 @@
-import { getAppContext } from './app/get-app-context';
-import { loadStore } from './load-store/laod-store';
-import { logMessages } from './message/log-messages';
-import { createStore } from './store/create-store';
+import { getAppContext } from './app/get-app-context.ts';
+import { loadStore } from './load-store/laod-store.ts';
+import { logMessages } from './message/log-messages.ts';
+import { createStore } from './store/create-store.ts';
 
 export interface Options {
   nodePath: string;

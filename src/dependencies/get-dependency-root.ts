@@ -1,4 +1,4 @@
-import { DependenciesContext } from './dependencies-context';
+import type { DependenciesContext } from './dependencies-context.ts';
 
 export function getDependencyRoot(ctx: DependenciesContext) {
   if (ctx.dependency.startsWith('.')) {

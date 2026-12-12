@@ -1,5 +1,5 @@
-import { logMessage } from './log-message';
-import { Message } from './message';
+import { logMessage } from './log-message.ts';
+import type { Message } from './message.ts';
 
 export function logMessages(messages: Message[]) {
   const files = new Map<string, Message[]>();

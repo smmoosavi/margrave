@@ -1,49 +1,51 @@
-import mockFs from 'mock-fs';
-import { getAppContext } from '../app/get-app-context';
-import { emptyRoot, otherRoot, tsProject } from './__fixtures__/roots';
-import { getTsFiles } from './get-ts-files';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { useProject } from '../../test/project.ts';
+import { getAppContext } from '../app/get-app-context.ts';
+import { emptyRoot, otherRoot, tsProject } from './__fixtures__/roots.ts';
+import { getTsFiles } from './get-ts-files.ts';
 
 describe('get-all-files', () => {
-  afterAll(() => {
-    mockFs.restore();
-  });
+  const project = useProject();
 
   describe('in empty root', () => {
     it('should returns empty array', () => {
-      mockFs({
-        '/path-to-project/src': emptyRoot,
-        '/path-to-project/other': otherRoot,
+      const nodePath = project({
+        src: emptyRoot,
+        other: otherRoot,
       });
-      const ctx = getAppContext('/path-to-project/', 'src');
+      const ctx = getAppContext(nodePath, 'src');
 
       const files = getTsFiles(ctx);
-      expect(files).toEqual([]);
+      assert.deepEqual(files, []);
     });
   });
   describe('in root with ts and tsx files', () => {
     it('should returns ts and tsx files', () => {
-      mockFs({
-        '/path-to-project/src': tsProject,
-        '/path-to-project/other': otherRoot,
+      const nodePath = project({
+        src: tsProject,
+        other: otherRoot,
       });
-      const ctx = getAppContext('/path-to-project/', 'src');
+      const ctx = getAppContext(nodePath, 'src');
 
       const files = getTsFiles(ctx);
-      expect(files.sort()).toEqual(
+      assert.deepEqual(
+        files.sort(),
         ['src/index.ts', 'src/util.ts', 'src/app.tsx'].sort(),
       );
     });
   });
   describe('without root option', () => {
     it('should returns ts and tsx files', () => {
-      mockFs({
-        '/path-to-project/src': tsProject,
-        '/path-to-project/other': otherRoot,
+      const nodePath = project({
+        src: tsProject,
+        other: otherRoot,
       });
-      const ctx = getAppContext('/path-to-project/');
+      const ctx = getAppContext(nodePath);
 
       const files = getTsFiles(ctx);
-      expect(files.sort()).toEqual(
+      assert.deepEqual(
+        files.sort(),
         ['src/index.ts', 'src/util.ts', 'src/app.tsx', 'other/index.ts'].sort(),
       );
     });

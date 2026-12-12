@@ -1,7 +1,7 @@
 import path from 'path';
 
-import { DependenciesContext } from './dependencies-context';
-import { resolveDependency } from './resolve-dependency';
+import type { DependenciesContext } from './dependencies-context.ts';
+import { resolveDependency } from './resolve-dependency.ts';
 
 export function getRelativeDependency(ctx: DependenciesContext) {
   if (ctx.dependency.startsWith('.')) {

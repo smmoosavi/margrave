@@ -1,65 +1,59 @@
-import mockFs from 'mock-fs';
-import { getAppContext } from '../app/get-app-context';
-import { getFileContext } from '../files/get-file-context';
-import { getFileDependencies } from './get-file-dependencies';
-import { tsProject } from './__fixtures__/roots';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { useProject } from '../../test/project.ts';
+import { getAppContext } from '../app/get-app-context.ts';
+import { getFileContext } from '../files/get-file-context.ts';
+import { getFileDependencies } from './get-file-dependencies.ts';
+import { tsProject } from './__fixtures__/roots.ts';
 
 describe('get-file-dependencies', () => {
-  afterAll(() => {
-    mockFs.restore();
-  });
+  const project = useProject();
   describe('for empty file', () => {
     it('should returns empty array', () => {
-      mockFs({
-        '/path-to-project/src': tsProject,
+      const nodePath = project({
+        src: tsProject,
       });
       const ctx = getFileContext(
-        getAppContext('/path-to-project/', 'src'),
+        getAppContext(nodePath, 'src'),
         'src/empty.ts',
       );
 
       const dependencies = getFileDependencies(ctx);
-      expect(dependencies).toEqual([]);
+      assert.deepEqual(dependencies, []);
     });
   });
   describe('for non existent file', () => {
     it('should returns null', () => {
-      mockFs({
-        '/path-to-project/src': tsProject,
+      const nodePath = project({
+        src: tsProject,
       });
       const ctx = getFileContext(
-        getAppContext('/path-to-project/', 'src'),
+        getAppContext(nodePath, 'src'),
         'src/no-file.ts',
       );
 
       const dependencies = getFileDependencies(ctx);
-      expect(dependencies).toBeNull();
+      assert.equal(dependencies, null);
     });
   });
   describe('for bad syntax', () => {
     it('should returns null', () => {
-      mockFs({
-        '/path-to-project/src': tsProject,
+      const nodePath = project({
+        src: tsProject,
       });
-      const ctx = getFileContext(
-        getAppContext('/path-to-project/', 'src'),
-        'src/bad.ts',
-      );
+      const ctx = getFileContext(getAppContext(nodePath, 'src'), 'src/bad.ts');
 
       const dependencies = getFileDependencies(ctx);
-      expect(dependencies).toBeNull();
+      assert.equal(dependencies, null);
     });
   });
   it('should returns all dependencies', () => {
-    mockFs({
-      '/path-to-project/src': tsProject,
+    const nodePath = project({
+      src: tsProject,
     });
-    const ctx = getFileContext(
-      getAppContext('/path-to-project/', 'src'),
-      'src/app.tsx',
-    );
+    const ctx = getFileContext(getAppContext(nodePath, 'src'), 'src/app.tsx');
 
     const dependencies = getFileDependencies(ctx);
-    expect(dependencies).toEqual(['abc', 'abc', 'xyz', './utils']);
+    assert.deepEqual(dependencies, ['abc', 'abc', 'xyz', './utils']);
   });
 });

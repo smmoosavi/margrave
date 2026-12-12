@@ -1,5 +1,5 @@
-import { AppContext } from '../app/app-context';
-import { FileContext } from './file-context';
+import type { AppContext } from '../app/app-context.ts';
+import type { FileContext } from './file-context.ts';
 
 export function getFileContext(ctx: AppContext, filePath: string): FileContext {
   return { ...ctx, filePath };

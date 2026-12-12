@@ -1,1 +1,1 @@
-export { margrave } from './margrave';
+export { margrave } from './margrave.ts';

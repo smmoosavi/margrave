@@ -1,15 +1,15 @@
-import { DependenciesContext } from '../dependencies/dependencies-context';
-import { getFileContext } from '../files/get-file-context';
+import type { DependenciesContext } from '../dependencies/dependencies-context.ts';
+import { getFileContext } from '../files/get-file-context.ts';
 import {
   createInvalidAbsoluteImportMessage,
   createInvalidBorderImportMessage,
   createInvalidRelativeImportMessage,
-} from '../message/message';
-import { Store } from '../store/store';
-import { getBorder } from './get-border';
-import { getDependencyType } from './get-dependency-type';
-import { getRelativeDependency } from '../dependencies/get-relative-dependency';
-import { resolveDependency } from '../dependencies/resolve-dependency';
+} from '../message/message.ts';
+import type { Store } from '../store/store.ts';
+import { getBorder } from './get-border.ts';
+import { getDependencyType } from './get-dependency-type.ts';
+import { getRelativeDependency } from '../dependencies/get-relative-dependency.ts';
+import { resolveDependency } from '../dependencies/resolve-dependency.ts';
 
 export function checkDependency(store: Store, ctx: DependenciesContext) {
   const dependencyType = getDependencyType(store, ctx);

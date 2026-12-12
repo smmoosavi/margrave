@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import { Message } from './message';
+import type { Message } from './message.ts';
 
 export function logMessage(message: Message) {
   switch (message.type) {
