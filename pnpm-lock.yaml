@@ -6,10 +6,6 @@ settings:
 
 importers:
   .:
-    dependencies:
-      precinct:
-        specifier: ^6.3.1
-        version: 6.3.1(supports-color@7.1.0)
     devDependencies:
       '@commitlint/cli':
         specifier: ^9.1.2
@@ -23,12 +19,15 @@ importers:
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4
+      detective-typescript:
+        specifier: ^15.0.1
+        version: 15.0.1(supports-color@7.1.0)(typescript@6.0.3)
       husky:
         specifier: 4.2.5
         version: 4.2.5
       libton-script:
         specifier: 0.12.7
-        version: 0.12.7(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7))(supports-color@7.1.0)
+        version: 0.12.7(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3))(supports-color@7.1.0)
       lint-staged:
         specifier: 10.2.11
         version: 10.2.11(supports-color@7.1.0)
@@ -41,6 +40,9 @@ importers:
       standard-version:
         specifier: ^9.0.0
         version: 9.0.0
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
 
 packages:
   '@babel/code-frame@7.10.4':
@@ -1024,6 +1026,12 @@ packages:
       }
     engines: { node: '>=v8.17.0' }
 
+  '@isaacs/nonrecursive-glob-match@1.1.0':
+    resolution:
+      {
+        integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==,
+      }
+
   '@istanbuljs/load-nyc-config@1.1.0':
     resolution:
       {
@@ -1600,6 +1608,24 @@ packages:
       typescript:
         optional: true
 
+  '@typescript-eslint/project-service@8.75.0':
+    resolution:
+      {
+        integrity: sha512-3D9zcinMobQCS9X/hdSJORXEgdzG57172peZak1I3bJiHQaZqBFyhDWdf+oUUcnOtytrL/vCZGUqGF40QsfEIQ==,
+      }
+    engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
+    peerDependencies:
+      typescript: '>=4.8.4 <6.1.0'
+
+  '@typescript-eslint/tsconfig-utils@8.75.0':
+    resolution:
+      {
+        integrity: sha512-e5qNxB9FM2WS11K68FG6wG8IOqu7chP+UF8a9iRE3qqUCn3xyJfTYtwV9UGkkjeYnIfRRhEKgAKLUuEJw/Wb5A==,
+      }
+    engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
+    peerDependencies:
+      typescript: '>=4.8.4 <6.1.0'
+
   '@typescript-eslint/types@3.10.1':
     resolution:
       {
@@ -1613,6 +1639,13 @@ packages:
         integrity: sha512-15JcTlNQE1BsYy5NBhctnEhEoctjXOjOK+Q+rk8ugC+WXU9rAcS2BYhoh6X4rOaXJEpIYDl+p7ix+A5U0BqPTw==,
       }
     engines: { node: ^8.10.0 || ^10.13.0 || >=11.10.1 }
+
+  '@typescript-eslint/types@8.75.0':
+    resolution:
+      {
+        integrity: sha512-bDZr54iF5Mv8+sgb4bMmR/mnEDW2MC8Ge0ZtCTWyHNOtNgYWrV4QzJsw6/pTXmpduX6TSKKExuX/ylh4rFIePg==,
+      }
+    engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
 
   '@typescript-eslint/typescript-estree@2.34.0':
     resolution:
@@ -1650,6 +1683,19 @@ packages:
       typescript:
         optional: true
 
+  '@typescript-eslint/typescript-estree@8.75.0':
+    resolution:
+      {
+        integrity: sha512-/YV664D7yeU8cQDrEFZTBJQYJVHcCBS1KF5SvpxBdrLlSxC1Y/UYFZ63sg5EvsKa4ttmyVtWJ6esDn0oiShwiw==,
+      }
+    engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
+    peerDependencies:
+      '@typescript/native': npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev
+      typescript: '>=4.8.4 <6.1.0'
+    peerDependenciesMeta:
+      '@typescript/native':
+        optional: true
+
   '@typescript-eslint/visitor-keys@3.10.1':
     resolution:
       {
@@ -1663,6 +1709,13 @@ packages:
         integrity: sha512-zxdtUjeoSh+prCpogswMwVUJfEFmCOjdzK9rpNjNBfm6EyPt99x3RrJoBOGZO23FCt0WPKUCOL5mb/9D5LjdwQ==,
       }
     engines: { node: ^8.10.0 || ^10.13.0 || >=11.10.1 }
+
+  '@typescript-eslint/visitor-keys@8.75.0':
+    resolution:
+      {
+        integrity: sha512-uuz/zMKujKQzgU4k5ehS/H85l1tWgRq6W4Lk2YsQqPeNwM4YuiP1ri/jlhow3UZvGOdbVuphzKLojMml5YTEJQ==,
+      }
+    engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
 
   JSONStream@1.3.5:
     resolution:
@@ -1905,11 +1958,12 @@ packages:
       }
     engines: { node: '>=0.10.0' }
 
-  ast-module-types@2.6.0:
+  ast-module-types@7.0.0:
     resolution:
       {
-        integrity: sha512-zXSoVaMrf2R+r+ISid5/9a8SXm1LLdkhHzh6pSRhj9jklzruOOl1hva1YmFT33wAstg/f9ZndJAlq1BSrFLSGA==,
+        integrity: sha512-WZf/zDJlZYMkn+/MSl1uwJzUnDzTpVitUCcvX2oUZzN5ccYTyiiI05249AYCOqMjvbKuwiielm7GfoQKYpH/7A==,
       }
+    engines: { node: '>=20.19.0 || >=22.12.0' }
 
   ast-types-flow@0.0.7:
     resolution:
@@ -2044,6 +2098,13 @@ packages:
         integrity: sha512-9Y0g0Q8rmSt+H33DfKv7FOc3v+iRI+o1lbzt8jGcIosYW37IIW/2XVYq5NPdmaD5NQ59Nk26Kl/vZbwW9Fr8vg==,
       }
 
+  balanced-match@4.0.4:
+    resolution:
+      {
+        integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==,
+      }
+    engines: { node: 18 || 20 || >=22 }
+
   base@0.11.2:
     resolution:
       {
@@ -2062,6 +2123,13 @@ packages:
       {
         integrity: sha512-iCuPHDFgrHX7H2vEI/5xpz07zSHB00TpugqhmYtVmMO6518mCuRMoOYFldEBl0g187ufozdaHgWKcYFb61qGiA==,
       }
+
+  brace-expansion@5.1.4:
+    resolution:
+      {
+        integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==,
+      }
+    engines: { node: 20 || >=22 }
 
   braces@2.3.2:
     resolution:
@@ -2830,68 +2898,14 @@ packages:
       }
     engines: { node: '>=8' }
 
-  detective-amd@3.0.0:
+  detective-typescript@15.0.1:
     resolution:
       {
-        integrity: sha512-kOpKHyabdSKF9kj7PqYHLeHPw+TJT8q2u48tZYMkIcas28el1CYeLEJ42Nm+563/Fq060T5WknfwDhdX9+kkBQ==,
+        integrity: sha512-7+5ZwOkvIrIxKDMxcoiW2NtbBr6IM6BzORVrpx3nKmNin4Q445ev9J7dqEfYB4RMVsAcbVLlwI2QD17YIUlP3A==,
       }
-    engines: { node: '>= 6.0' }
-    hasBin: true
-
-  detective-cjs@3.1.1:
-    resolution:
-      {
-        integrity: sha512-JQtNTBgFY6h8uT6pgph5QpV3IyxDv+z3qPk/FZRDT9TlFfm5dnRtpH39WtQEr1khqsUxVqXzKjZHpdoQvQbllg==,
-      }
-    engines: { node: '>= 6.0' }
-
-  detective-es6@2.2.0:
-    resolution:
-      {
-        integrity: sha512-fSpNY0SLER7/sVgQZ1NxJPwmc9uCTzNgdkQDhAaj8NPYwr7Qji9QBcmbNvtMCnuuOGMuKn3O7jv0An+/WRWJZQ==,
-      }
-    engines: { node: '>= 6.0' }
-
-  detective-less@1.0.2:
-    resolution:
-      {
-        integrity: sha512-Rps1xDkEEBSq3kLdsdnHZL1x2S4NGDcbrjmd4q+PykK5aJwDdP5MBgrJw1Xo+kyUHuv3JEzPqxr+Dj9ryeDRTA==,
-      }
-    engines: { node: '>= 6.0' }
-
-  detective-postcss@3.0.1:
-    resolution:
-      {
-        integrity: sha512-tfTS2GdpUal5NY0aCqI4dpEy8Xfr88AehYKB0iBIZvo8y2g3UsrcDnrp9PR2FbzoW7xD5Rip3NJW7eCSvtqdUw==,
-      }
-    engines: { node: '>=6.0.0' }
-
-  detective-sass@3.0.1:
-    resolution:
-      {
-        integrity: sha512-oSbrBozRjJ+QFF4WJFbjPQKeakoaY1GiR380NPqwdbWYd5wfl5cLWv0l6LsJVqrgWfFN1bjFqSeo32Nxza8Lbw==,
-      }
-    engines: { node: '>= 6.0' }
-
-  detective-scss@2.0.1:
-    resolution:
-      {
-        integrity: sha512-VveyXW4WQE04s05KlJ8K0bG34jtHQVgTc9InspqoQxvnelj/rdgSAy7i2DXAazyQNFKlWSWbS+Ro2DWKFOKTPQ==,
-      }
-    engines: { node: '>= 6.0' }
-
-  detective-stylus@1.0.0:
-    resolution:
-      {
-        integrity: sha512-HelsT2sUFhMHumcu96Fq8tKQLLeIxMbEmj5zhPYQojuL9qJRUFlX39YsqIwBE9ttxNSI5DM3xO/NTkG4BYV5eA==,
-      }
-
-  detective-typescript@5.8.0:
-    resolution:
-      {
-        integrity: sha512-SrsUCfCaDTF64QVMHMidRal+kmkbIc5zP8cxxZPsomWx9vuEUjBlSJNhf7/ypE5cLdJJDI4qzKDmyzqQ+iz/xg==,
-      }
-    engines: { node: '>=6.0' }
+    engines: { node: '>=20.19.0 || >=22.12.0' }
+    peerDependencies:
+      typescript: ^5.4.4 || ^6.0.2
 
   diacritics-map@0.1.0:
     resolution:
@@ -3195,6 +3209,13 @@ packages:
       }
     engines: { node: '>=4' }
 
+  eslint-visitor-keys@5.0.1:
+    resolution:
+      {
+        integrity: sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==,
+      }
+    engines: { node: ^20.19.0 || ^22.13.0 || >=24 }
+
   eslint@6.8.0:
     resolution:
       {
@@ -3380,6 +3401,18 @@ packages:
         integrity: sha512-DkPJKQeY6kKwmuMretBhr7G6Vodr7bFwDYTXIkfG1gjvNpaxBTQV3PbXg6bR1c1UP4jPOX0jHUbbHANL9vRjVg==,
       }
 
+  fdir@6.5.0:
+    resolution:
+      {
+        integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==,
+      }
+    engines: { node: '>=12.0.0' }
+    peerDependencies:
+      picomatch: ^3 || ^4
+    peerDependenciesMeta:
+      picomatch:
+        optional: true
+
   figures@3.2.0:
     resolution:
       {
@@ -3463,13 +3496,6 @@ packages:
         integrity: sha512-r5wGx7YeOwNWNlCA0wQ86zKyDLMQr+/RB8xy74M4hTphfmjlijTSSXGuH8rnvKZnfT9i+75zmd8jcKdMR4O6jA==,
       }
 
-  flatten@1.0.3:
-    resolution:
-      {
-        integrity: sha512-dVsPA/UwQ8+2uoFe5GHtiBMu48dWLTdsuEd7CKGlZlD78r1TTWBvDuFaFGKCo/ZfEr95Uk56vZoX86OsHkUeIg==,
-      }
-    deprecated: flatten is deprecated in favor of utility frameworks such as lodash.
-
   for-in@1.0.2:
     resolution:
       {
@@ -3550,13 +3576,6 @@ packages:
         integrity: sha512-r8EC6NO1sngH/zdD9fiRDLdcgnbayXah+mLgManTaIZJqEC1MZstmnox8KpnI2/fxQwrp5OpCOYWLp4rBl4Jcg==,
       }
     engines: { node: '>=6.9.0' }
-
-  get-amd-module-type@3.0.0:
-    resolution:
-      {
-        integrity: sha512-99Q7COuACPfVt18zH9N4VAMyb81S6TUgJm2NgV6ERtkh9VIkAaByZkW530wl3lLN5KTtSrK9jVLxYsoP5hQKsw==,
-      }
-    engines: { node: '>=6.0' }
 
   get-caller-file@2.0.5:
     resolution:
@@ -3700,14 +3719,6 @@ packages:
         integrity: sha512-BWICuzzDvDoH54NHKCseDanAhE3CeDorgDL5MT6LMXXj2WCnd9UC2szdk4AWLfjdgNBCXLUanXYcpBBKOSWGwg==,
       }
     engines: { node: '>=8' }
-
-  gonzales-pe@4.3.0:
-    resolution:
-      {
-        integrity: sha512-otgSPpUmdWJ43VXyiNgEYE4luzHCL2pz4wQ0OnDluC6Eg4Ko3Vexy/SrSynglw/eR+OhkzmqFCZa/OFa/RgAOQ==,
-      }
-    engines: { node: '>=0.6.0' }
-    hasBin: true
 
   graceful-fs@4.2.4:
     resolution:
@@ -3918,12 +3929,6 @@ packages:
         integrity: sha512-EdDDZu4A2OyIK7Lr/2zG+w5jmbuk1DVBnEwREQvBzspBJkCEbRa8GxU1lghYcaGJCnRWibjDXlq779X1/y5xwg==,
       }
     engines: { node: '>=8' }
-
-  indexes-of@1.0.1:
-    resolution:
-      {
-        integrity: sha512-bup+4tap3Hympa+JBJUG7XuOsdNQ6fxt0MHyXMKuLBKn0OqsTfvUxkUrroEX1+B2VsSHvCjiIcZVxRtYa4nllA==,
-      }
 
   inflight@1.0.6:
     resolution:
@@ -4249,12 +4254,6 @@ packages:
     resolution:
       {
         integrity: sha512-cyA56iCMHAh5CdzjJIa4aohJyeO1YbwLi3Jc35MmRU6poroFjIGZzUzupGiRPOjgHg9TLu43xbpwXk523fMxKA==,
-      }
-
-  is-url@1.2.4:
-    resolution:
-      {
-        integrity: sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww==,
       }
 
   is-utf8@0.2.1:
@@ -5082,6 +5081,13 @@ packages:
       }
     engines: { node: '>=4' }
 
+  minimatch@11.0.12:
+    resolution:
+      {
+        integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==,
+      }
+    engines: { node: 20 || >=22 }
+
   minimatch@3.0.4:
     resolution:
       {
@@ -5136,14 +5142,6 @@ packages:
         integrity: sha512-xV2bxeN6F7oYjZWTe/YPAy6MN2M+sL4u/Rlm2AHCIVGfo2p1yGmBHQ6vHehl4bRTZBdHu3TSkWdYgkwpYzAGSw==,
       }
     engines: { node: '>=0.10.0' }
-
-  module-definition@3.3.0:
-    resolution:
-      {
-        integrity: sha512-HTplA9xwDzH67XJFC1YvZMUElWJD28DV0dUq7lhTs+JKJamUOWA/CcYWSlhW5amJO66uWtY7XdltT+LfX0wIVg==,
-      }
-    engines: { node: '>=6.0' }
-    hasBin: true
 
   ms@2.0.0:
     resolution:
@@ -5219,12 +5217,12 @@ packages:
         integrity: sha512-gsO4vjEdQaTusZAEebUWp2a5d7dF5DYoIpDG7WySnk7BuZDW+GPpHXoXXuYawRBr/9t5q54tirPz79kFIWg4dA==,
       }
 
-  node-source-walk@4.2.0:
+  node-source-walk@8.0.0:
     resolution:
       {
-        integrity: sha512-hPs/QMe6zS94f5+jG3kk9E7TNm4P2SulrKiLWMzKszBfNZvL/V6wseHlTd7IvfW0NZWqPtK3+9yYNr+3USGteA==,
+        integrity: sha512-/CsHIdZsVgpGm4A7cD+Vdajv2GyqkVPUNtpChugutV/O9e3j1YWkdOWwhWKo0NfRM4r4XoiKtkb4JoLzsCN5vw==,
       }
-    engines: { node: '>=6.0' }
+    engines: { node: '>=20.19.0 || >=22.12.0' }
 
   normalize-package-data@2.5.0:
     resolution:
@@ -5632,6 +5630,13 @@ packages:
       }
     engines: { node: '>=8.6' }
 
+  picomatch@4.0.7:
+    resolution:
+      {
+        integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==,
+      }
+    engines: { node: '>=12' }
+
   pify@2.3.0:
     resolution:
       {
@@ -5693,28 +5698,6 @@ packages:
         integrity: sha512-xTgYBc3fuo7Yt7JbiuFxSYGToMoz8fLoE6TC9Wx1P/u+LfeThMOAqmuyECnlBaaJb+u1m9hHiXUEtwW4OzfUJg==,
       }
     engines: { node: '>=0.10.0' }
-
-  postcss-values-parser@1.5.0:
-    resolution:
-      {
-        integrity: sha512-3M3p+2gMp0AH3da530TlX8kiO1nxdTnc3C6vr8dMxRLIlh8UYkz0/wcwptSXjhtx2Fr0TySI7a+BHDQ8NL7LaQ==,
-      }
-    engines: { node: '>=4' }
-
-  postcss@7.0.32:
-    resolution:
-      {
-        integrity: sha512-03eXong5NLnNCD05xscnGKGDZ98CyzoqPSMjOe6SuoQY7Z2hIj0Ld1g/O/UQRuOle2aRtiIRDg9tDcTGAkLfKw==,
-      }
-    engines: { node: '>=6.0.0' }
-
-  precinct@6.3.1:
-    resolution:
-      {
-        integrity: sha512-JAwyLCgTylWminoD7V0VJwMElWmwrVSR6r9HaPWCoswkB4iFzX7aNtO7VBfAVPy+NhmjKb8IF8UmlWJXzUkOIQ==,
-      }
-    engines: { node: '>=6.0.0' }
-    hasBin: true
 
   prelude-ls@1.1.2:
     resolution:
@@ -6767,13 +6750,6 @@ packages:
       }
     engines: { node: '>=4' }
 
-  supports-color@6.1.0:
-    resolution:
-      {
-        integrity: sha512-qe1jfm1Mg7Nq/NSh6XE24gPXROEVsWHxC1LIx//XNlD9iw7YZQGjZNjYN7xGaEG6iKdA8EtNFW6R0gjnVXp+wQ==,
-      }
-    engines: { node: '>=6' }
-
   supports-color@7.1.0:
     resolution:
       {
@@ -6865,6 +6841,13 @@ packages:
       {
         integrity: sha512-qsdtZH+vMoCARQtyod4imc2nIJwg9Cc7lPRrw9CzF8ZKR0khdr8+2nX80PBhET3tcyTtJDxAffGh2rXH4tyU8A==,
       }
+
+  tinyglobby@0.2.17:
+    resolution:
+      {
+        integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==,
+      }
+    engines: { node: '>=12.0.0' }
 
   tmp@0.0.33:
     resolution:
@@ -6961,6 +6944,15 @@ packages:
         integrity: sha512-cklgulxoLavCJlZSWdKzEuKFRFwyRUS3h4tfvSo8uSGrtrPNcAHeKmftGuA684vonXdvKgdX6cMKF8SBjywN1w==,
       }
     engines: { node: '>=0.10.0' }
+
+  ts-api-utils@2.5.0:
+    resolution:
+      {
+        integrity: sha512-OJ/ibxhPlqrMM0UiNHJ/0CKQkoKF243/AEmplt3qpRgkW8VG7IfOS41h7V8TjITqdByHzrjcS/2si+y4lIh8NA==,
+      }
+    engines: { node: '>=18.12' }
+    peerDependencies:
+      typescript: '>=4.8.4'
 
   ts-jest@26.2.0:
     resolution:
@@ -7068,6 +7060,14 @@ packages:
     engines: { node: '>=4.2.0' }
     hasBin: true
 
+  typescript@6.0.3:
+    resolution:
+      {
+        integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==,
+      }
+    engines: { node: '>=14.17' }
+    hasBin: true
+
   uglify-js@3.10.1:
     resolution:
       {
@@ -7116,12 +7116,6 @@ packages:
         integrity: sha512-tJfXmxMeWYnczCVs7XAEvIV7ieppALdyepWMkHkwciRpZraG/xwT+s2JN8+pr1+8jCRf80FFzvr+MpQeeoF4Xg==,
       }
     engines: { node: '>=0.10.0' }
-
-  uniq@1.0.1:
-    resolution:
-      {
-        integrity: sha512-Gw+zz50YNKPDKXs+9d+aKAjVwpjNwqzvNpLigIruT4HA9lMZNdMqs9x07kKHB/L9WRzqp4+DlTU5s4wG2esdoA==,
-      }
 
   universalify@0.1.2:
     resolution:
@@ -8278,6 +8272,8 @@ snapshots:
 
   '@commitlint/types@9.1.2': {}
 
+  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+
   '@istanbuljs/load-nyc-config@1.1.0':
     dependencies:
       camelcase: 5.3.1
@@ -8663,10 +8659,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/eslint-plugin@3.9.1(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7))(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)':
+  '@typescript-eslint/eslint-plugin@3.9.1(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3))(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)':
     dependencies:
       '@typescript-eslint/experimental-utils': 3.9.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)
-      '@typescript-eslint/parser': 3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)
+      '@typescript-eslint/parser': 3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3)
       debug: 4.4.3(supports-color@7.1.0)
       eslint: 6.8.0(supports-color@7.1.0)
       functional-red-black-tree: 1.0.1
@@ -8689,11 +8685,11 @@ snapshots:
       - supports-color
       - typescript
 
-  '@typescript-eslint/experimental-utils@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)':
+  '@typescript-eslint/experimental-utils@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3)':
     dependencies:
       '@types/json-schema': 7.0.5
       '@typescript-eslint/types': 3.10.1
-      '@typescript-eslint/typescript-estree': 3.10.1(supports-color@7.1.0)(typescript@3.9.7)
+      '@typescript-eslint/typescript-estree': 3.10.1(supports-color@7.1.0)(typescript@6.0.3)
       eslint: 6.8.0(supports-color@7.1.0)
       eslint-scope: 5.1.0
       eslint-utils: 2.1.0
@@ -8725,22 +8721,37 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)':
+  '@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3)':
     dependencies:
       '@types/eslint-visitor-keys': 1.0.0
-      '@typescript-eslint/experimental-utils': 3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)
+      '@typescript-eslint/experimental-utils': 3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3)
       '@typescript-eslint/types': 3.10.1
-      '@typescript-eslint/typescript-estree': 3.10.1(supports-color@7.1.0)(typescript@3.9.7)
+      '@typescript-eslint/typescript-estree': 3.10.1(supports-color@7.1.0)(typescript@6.0.3)
       eslint: 6.8.0(supports-color@7.1.0)
       eslint-visitor-keys: 1.3.0
     optionalDependencies:
-      typescript: 3.9.7
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
+
+  '@typescript-eslint/project-service@8.75.0(supports-color@7.1.0)(typescript@6.0.3)':
+    dependencies:
+      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.75.0
+      debug: 4.4.3(supports-color@7.1.0)
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - supports-color
+
+  '@typescript-eslint/tsconfig-utils@8.75.0(typescript@6.0.3)':
+    dependencies:
+      typescript: 6.0.3
 
   '@typescript-eslint/types@3.10.1': {}
 
   '@typescript-eslint/types@3.9.1': {}
+
+  '@typescript-eslint/types@8.75.0': {}
 
   '@typescript-eslint/typescript-estree@2.34.0(supports-color@7.1.0)(typescript@3.9.7)':
     dependencies:
@@ -8756,7 +8767,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/typescript-estree@3.10.1(supports-color@7.1.0)(typescript@3.9.7)':
+  '@typescript-eslint/typescript-estree@3.10.1(supports-color@7.1.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 3.10.1
       '@typescript-eslint/visitor-keys': 3.10.1
@@ -8765,9 +8776,9 @@ snapshots:
       is-glob: 4.0.1
       lodash: 4.17.20
       semver: 7.8.6
-      tsutils: 3.17.1(typescript@3.9.7)
+      tsutils: 3.17.1(typescript@6.0.3)
     optionalDependencies:
-      typescript: 3.9.7
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
@@ -8786,6 +8797,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@typescript-eslint/typescript-estree@8.75.0(supports-color@7.1.0)(typescript@6.0.3)':
+    dependencies:
+      '@typescript-eslint/project-service': 8.75.0(supports-color@7.1.0)(typescript@6.0.3)
+      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/visitor-keys': 8.75.0
+      debug: 4.4.3(supports-color@7.1.0)
+      minimatch: 11.0.12
+      semver: 7.8.6
+      tinyglobby: 0.2.17
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - supports-color
+
   '@typescript-eslint/visitor-keys@3.10.1':
     dependencies:
       eslint-visitor-keys: 1.3.0
@@ -8793,6 +8819,11 @@ snapshots:
   '@typescript-eslint/visitor-keys@3.9.1':
     dependencies:
       eslint-visitor-keys: 1.3.0
+
+  '@typescript-eslint/visitor-keys@8.75.0':
+    dependencies:
+      '@typescript-eslint/types': 8.75.0
+      eslint-visitor-keys: 5.0.1
 
   JSONStream@1.3.5:
     dependencies:
@@ -8915,7 +8946,7 @@ snapshots:
 
   assign-symbols@1.0.0: {}
 
-  ast-module-types@2.6.0: {}
+  ast-module-types@7.0.0: {}
 
   ast-types-flow@0.0.7: {}
 
@@ -9015,6 +9046,8 @@ snapshots:
 
   balanced-match@1.0.0: {}
 
+  balanced-match@4.0.4: {}
+
   base@0.11.2:
     dependencies:
       cache-base: 1.0.1
@@ -9033,6 +9066,10 @@ snapshots:
     dependencies:
       balanced-match: 1.0.0
       concat-map: 0.0.1
+
+  brace-expansion@5.1.4:
+    dependencies:
+      balanced-match: 4.0.4
 
   braces@2.3.2(supports-color@7.1.0):
     dependencies:
@@ -9500,64 +9537,14 @@ snapshots:
 
   detect-newline@3.1.0: {}
 
-  detective-amd@3.0.0:
+  detective-typescript@15.0.1(supports-color@7.1.0)(typescript@6.0.3):
     dependencies:
-      ast-module-types: 2.6.0
-      escodegen: 1.14.3
-      get-amd-module-type: 3.0.0
-      node-source-walk: 4.2.0
-
-  detective-cjs@3.1.1:
-    dependencies:
-      ast-module-types: 2.6.0
-      node-source-walk: 4.2.0
-
-  detective-es6@2.2.0:
-    dependencies:
-      node-source-walk: 4.2.0
-
-  detective-less@1.0.2(supports-color@7.1.0):
-    dependencies:
-      debug: 4.4.3(supports-color@7.1.0)
-      gonzales-pe: 4.3.0
-      node-source-walk: 4.2.0
+      '@typescript-eslint/typescript-estree': 8.75.0(supports-color@7.1.0)(typescript@6.0.3)
+      ast-module-types: 7.0.0
+      node-source-walk: 8.0.0
+      typescript: 6.0.3
     transitivePeerDependencies:
-      - supports-color
-
-  detective-postcss@3.0.1(supports-color@7.1.0):
-    dependencies:
-      debug: 4.4.3(supports-color@7.1.0)
-      is-url: 1.2.4
-      postcss: 7.0.32
-      postcss-values-parser: 1.5.0
-    transitivePeerDependencies:
-      - supports-color
-
-  detective-sass@3.0.1(supports-color@7.1.0):
-    dependencies:
-      debug: 4.4.3(supports-color@7.1.0)
-      gonzales-pe: 4.3.0
-      node-source-walk: 4.2.0
-    transitivePeerDependencies:
-      - supports-color
-
-  detective-scss@2.0.1(supports-color@7.1.0):
-    dependencies:
-      debug: 4.4.3(supports-color@7.1.0)
-      gonzales-pe: 4.3.0
-      node-source-walk: 4.2.0
-    transitivePeerDependencies:
-      - supports-color
-
-  detective-stylus@1.0.0: {}
-
-  detective-typescript@5.8.0(supports-color@7.1.0):
-    dependencies:
-      '@typescript-eslint/typescript-estree': 2.34.0(supports-color@7.1.0)(typescript@3.9.7)
-      ast-module-types: 2.6.0
-      node-source-walk: 4.2.0
-      typescript: 3.9.7
-    transitivePeerDependencies:
+      - '@typescript/native'
       - supports-color
 
   diacritics-map@0.1.0: {}
@@ -9785,6 +9772,8 @@ snapshots:
 
   eslint-visitor-keys@1.3.0: {}
 
+  eslint-visitor-keys@5.0.1: {}
+
   eslint@6.8.0(supports-color@7.1.0):
     dependencies:
       '@babel/code-frame': 7.10.4
@@ -9946,6 +9935,10 @@ snapshots:
     dependencies:
       bser: 2.1.1
 
+  fdir@6.5.0(picomatch@4.0.7):
+    optionalDependencies:
+      picomatch: 4.0.7
+
   figures@3.2.0:
     dependencies:
       escape-string-regexp: 1.0.5
@@ -10003,8 +9996,6 @@ snapshots:
 
   flatted@2.0.2: {}
 
-  flatten@1.0.3: {}
-
   for-in@1.0.2: {}
 
   forever-agent@0.6.1: {}
@@ -10045,11 +10036,6 @@ snapshots:
   functional-red-black-tree@1.0.1: {}
 
   gensync@1.0.0-beta.1: {}
-
-  get-amd-module-type@3.0.0:
-    dependencies:
-      ast-module-types: 2.6.0
-      node-source-walk: 4.2.0
 
   get-caller-file@2.0.5: {}
 
@@ -10135,10 +10121,6 @@ snapshots:
   globals@12.4.0:
     dependencies:
       type-fest: 0.8.1
-
-  gonzales-pe@4.3.0:
-    dependencies:
-      minimist: 1.2.5
 
   graceful-fs@4.2.4: {}
 
@@ -10260,8 +10242,6 @@ snapshots:
   indent-string@3.2.0: {}
 
   indent-string@4.0.0: {}
-
-  indexes-of@1.0.1: {}
 
   inflight@1.0.6:
     dependencies:
@@ -10416,8 +10396,6 @@ snapshots:
       text-extensions: 1.9.0
 
   is-typedarray@1.0.0: {}
-
-  is-url@1.2.4: {}
 
   is-utf8@0.2.1: {}
 
@@ -10930,7 +10908,7 @@ snapshots:
       prelude-ls: 1.1.2
       type-check: 0.3.2
 
-  libton-script@0.12.7(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7))(supports-color@7.1.0):
+  libton-script@0.12.7(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3))(supports-color@7.1.0):
     dependencies:
       '@babel/core': 7.11.1(supports-color@7.1.0)
       '@babel/plugin-proposal-class-properties': 7.10.4(@babel/core@7.11.1(supports-color@7.1.0))(supports-color@7.1.0)
@@ -10944,7 +10922,7 @@ snapshots:
       '@libton/share': 0.12.6
       '@microsoft/api-documenter': 7.8.28
       '@microsoft/api-extractor': 7.9.5
-      '@typescript-eslint/eslint-plugin': 3.9.1(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7))(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)
+      '@typescript-eslint/eslint-plugin': 3.9.1(@typescript-eslint/parser@3.10.1(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@6.0.3))(eslint@6.8.0(supports-color@7.1.0))(supports-color@7.1.0)(typescript@3.9.7)
       babel-plugin-macros: 2.8.0
       camelcase: 6.0.0
       colorette: 1.2.1
@@ -11218,6 +11196,11 @@ snapshots:
 
   min-indent@1.0.1: {}
 
+  minimatch@11.0.12:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.4
+
   minimatch@3.0.4:
     dependencies:
       brace-expansion: 1.1.11
@@ -11247,11 +11230,6 @@ snapshots:
   mkdirp@1.0.4: {}
 
   modify-values@1.0.1: {}
-
-  module-definition@3.3.0:
-    dependencies:
-      ast-module-types: 2.6.0
-      node-source-walk: 4.2.0
 
   ms@2.0.0: {}
 
@@ -11299,7 +11277,7 @@ snapshots:
 
   node-releases@1.1.60: {}
 
-  node-source-walk@4.2.0:
+  node-source-walk@8.0.0:
     dependencies:
       '@babel/parser': 7.29.17
 
@@ -11526,6 +11504,8 @@ snapshots:
 
   picomatch@2.2.2: {}
 
+  picomatch@4.0.7: {}
+
   pify@2.3.0: {}
 
   pify@3.0.0: {}
@@ -11553,36 +11533,6 @@ snapshots:
       semver-compare: 1.0.0
 
   posix-character-classes@0.1.1: {}
-
-  postcss-values-parser@1.5.0:
-    dependencies:
-      flatten: 1.0.3
-      indexes-of: 1.0.1
-      uniq: 1.0.1
-
-  postcss@7.0.32:
-    dependencies:
-      chalk: 2.4.2
-      source-map: 0.6.1
-      supports-color: 6.1.0
-
-  precinct@6.3.1(supports-color@7.1.0):
-    dependencies:
-      commander: 2.20.3
-      debug: 4.4.3(supports-color@7.1.0)
-      detective-amd: 3.0.0
-      detective-cjs: 3.1.1
-      detective-es6: 2.2.0
-      detective-less: 1.0.2(supports-color@7.1.0)
-      detective-postcss: 3.0.1(supports-color@7.1.0)
-      detective-sass: 3.0.1(supports-color@7.1.0)
-      detective-scss: 2.0.1(supports-color@7.1.0)
-      detective-stylus: 1.0.0
-      detective-typescript: 5.8.0(supports-color@7.1.0)
-      module-definition: 3.3.0
-      node-source-walk: 4.2.0
-    transitivePeerDependencies:
-      - supports-color
 
   prelude-ls@1.1.2: {}
 
@@ -12229,10 +12179,6 @@ snapshots:
     dependencies:
       has-flag: 3.0.0
 
-  supports-color@6.1.0:
-    dependencies:
-      has-flag: 3.0.0
-
   supports-color@7.1.0:
     dependencies:
       has-flag: 4.0.0
@@ -12289,6 +12235,11 @@ snapshots:
 
   timsort@0.3.0: {}
 
+  tinyglobby@0.2.17:
+    dependencies:
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
+
   tmp@0.0.33:
     dependencies:
       os-tmpdir: 1.0.2
@@ -12340,6 +12291,10 @@ snapshots:
 
   trim-off-newlines@1.0.1: {}
 
+  ts-api-utils@2.5.0(typescript@6.0.3):
+    dependencies:
+      typescript: 6.0.3
+
   ts-jest@26.2.0(jest@26.4.0(supports-color@7.1.0))(typescript@3.9.7):
     dependencies:
       '@types/jest': 26.0.10
@@ -12370,6 +12325,11 @@ snapshots:
       tslib: 1.13.0
       typescript: 3.9.7
 
+  tsutils@3.17.1(typescript@6.0.3):
+    dependencies:
+      tslib: 1.13.0
+      typescript: 6.0.3
+
   tunnel-agent@0.6.0:
     dependencies:
       safe-buffer: 5.2.1
@@ -12398,6 +12358,8 @@ snapshots:
 
   typescript@3.9.7: {}
 
+  typescript@6.0.3: {}
+
   uglify-js@3.10.1:
     optional: true
 
@@ -12420,8 +12382,6 @@ snapshots:
       get-value: 2.0.6
       is-extendable: 0.1.1
       set-value: 2.0.1
-
-  uniq@1.0.1: {}
 
   universalify@0.1.2: {}
 

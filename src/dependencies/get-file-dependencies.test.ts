@@ -57,3 +57,29 @@ describe('get-file-dependencies', () => {
     assert.deepEqual(dependencies, ['abc', 'abc', 'xyz', './utils']);
   });
 });
+
+describe('modern TypeScript syntax', () => {
+  const project = useProject();
+  it('finds imports and re-exports in typed TSX without treating strings as imports', () => {
+    const nodePath = project({
+      src: {
+        'view.tsx': `
+import type { Props } from './props';
+export { helper } from './helper';
+export * from './public';
+const config = { enabled: true } satisfies { enabled: boolean };
+const view = <section>{config.enabled ? 'enabled' : 'disabled'}</section>;
+const text = "import 'not-a-dependency'";
+const lazy = import('./lazy');
+`,
+      },
+    });
+    const ctx = getFileContext(getAppContext(nodePath, 'src'), 'src/view.tsx');
+    assert.deepEqual(getFileDependencies(ctx), [
+      './props',
+      './helper',
+      './public',
+      './lazy',
+    ]);
+  });
+});
