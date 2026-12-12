@@ -26,14 +26,27 @@ export function getFileDependencies(ctx: FileContext): string[] | null {
     const source = readFileSync(path, 'utf8');
     const ast = parse(source, {
       sourceType: 'module',
-      plugins: path.endsWith('.tsx')
-        ? ['typescript', 'jsx', 'decorators-legacy']
-        : ['typescript', 'decorators-legacy'],
+      plugins: [
+        ['typescript', { dts: path.endsWith('.d.ts') }],
+        ...(path.endsWith('.tsx') ? (['jsx'] as const) : []),
+        'decorators',
+        'deferredImportEvaluation',
+        'deprecatedImportAssert',
+      ],
+      errorRecovery: true,
       createImportExpressions: true,
       attachComment: false,
       allowUndeclaredExports: true,
       allowReturnOutsideFunction: true,
     });
+    // TypeScript permits parameter decorators alongside decorators after export.
+    // Babel parses them but reports this error with the modern decorator plugin.
+    if (
+      ast.errors?.some(
+        (error) => error.reasonCode !== 'UnsupportedParameterDecorator',
+      )
+    )
+      return null;
     const dependencies: { start: number; path: string }[] = [];
     function visit(node: SyntaxNode) {
       let dependency: unknown;

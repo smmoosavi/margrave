@@ -213,6 +213,53 @@ const lazy = import('./lazy.json', { with: { type: 'json' } });
     );
   });
 
+  it('finds import types in ambient declaration files', () => {
+    assert.deepEqual(
+      dependencies("export const value: import('./model').Model;", 'd.ts'),
+      ['./model'],
+    );
+  });
+
+  it('finds deferred static imports', () => {
+    assert.deepEqual(
+      dependencies("import defer * as dependency from './dep';"),
+      ['./dep'],
+    );
+  });
+
+  it('supports decorators before and after export and parameter decorators', () => {
+    assert.deepEqual(
+      dependencies(`
+@decorate(import('./before'))
+export class Before {}
+export @decorate(import('./after')) class After {
+  method(@decorate(import('./parameter')) value: string) {}
+}
+export default @decorate(import('./default')) class Default {}
+import './unrelated';
+`),
+      ['./before', './after', './parameter', './default', './unrelated'],
+    );
+  });
+
+  it('supports legacy import assertions', () => {
+    assert.deepEqual(
+      dependencies("import data from './data.json' assert { type: 'json' };"),
+      ['./data.json'],
+    );
+  });
+
+  it('rejects recovered syntax errors alongside parameter decorators', () => {
+    assert.equal(
+      dependencies(`
+class Example { method(@decorate value: string) {} }
+const missingInitializer;
+import './dep';
+`),
+      null,
+    );
+  });
+
   for (const extension of ['ts', 'tsx']) {
     it(`returns null for invalid syntax even after a valid import in .${extension}`, () => {
       assert.equal(
