@@ -13,6 +13,27 @@ describe('standalone Node CLI', () => {
   for (const [name, tree] of [
     ['valid project', { src: { 'index.ts': '' } }],
     ['invalid imports', { src: tsProject }],
+    [
+      'TypeScript dependency forms',
+      {
+        src: {
+          'index.ts': '',
+          pages: {
+            'index.ts': '',
+            'Page.tsx': `
+import value from '../user/type';
+import '../user/type';
+import type { Shape } from '../user/type';
+export { helper } from '../user/type';
+const view = <section>{import('../user/type')}</section>;
+import legacy = require('../user/type');
+type Imported = import('../user/type').Shape;
+`,
+          },
+          user: { 'index.ts': '', 'type.ts': '' },
+        },
+      },
+    ],
   ] as const) {
     it(`checks ${name} without node_modules, including inside an ESM project`, () => {
       const cwd = project({ ...tree, 'package.json': '{"type":"module"}' });
@@ -33,7 +54,7 @@ describe('standalone Node CLI', () => {
       assert.equal(result.stderr, '');
       if (name === 'valid project') {
         assert.equal(result.stdout, '0 errors found in 0 files\n');
-      } else {
+      } else if (name === 'invalid imports') {
         assert.equal(
           result.stdout,
           [
@@ -46,6 +67,18 @@ describe('standalone Node CLI', () => {
             '    invalid border import: src/user ->  ?',
             '    invalid border import: . ->  ?',
             '6 errors found in 2 files',
+            '',
+          ].join('\n'),
+        );
+      } else {
+        assert.equal(
+          result.stdout,
+          [
+            'src/pages/Page.tsx',
+            ...Array(7).fill(
+              '    invalid relative import: ../user/type -> src/user',
+            ),
+            '7 errors found in 1 files',
             '',
           ].join('\n'),
         );
