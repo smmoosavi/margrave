@@ -1,10 +1,10 @@
-import glob from 'glob';
+import { globSync } from 'node:fs';
 import type { AppContext } from '../app/app-context.ts';
 
 export function getRoots(ctx: AppContext) {
   const { root, nodePath } = ctx;
   if (root === '.') {
-    return glob.sync('*', {
+    return globSync('*', {
       cwd: nodePath,
     });
   }
