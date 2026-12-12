@@ -1,14 +1,14 @@
 language: node_js
 node_js:
-  - node
+  - 24
 install:
-  - yarn global add codecov
-  - yarn
+  - npm install --global codecov pnpm@11.17.0
+  - pnpm install --frozen-lockfile
 script:
-  - yarn lint
-  - yarn format:check
-  - yarn test --coverage --verbose
-  - yarn build
+  - pnpm lint
+  - pnpm format:check
+  - pnpm test --coverage --verbose
+  - pnpm build
   - git diff --exit-code --name-only
   - codecov
 deploy:

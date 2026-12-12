@@ -32,7 +32,7 @@
     "format": "libton-script format",
     "format:check": "libton-script format --check",
     "validate": "libton-script lint && libton-script format --check && libton-script test --coverage --verbose",
-    "prepublishOnly": "yarn validate && yarn build",
+    "prepublishOnly": "pnpm validate && pnpm build",
     "release": "standard-version"
   },
   "devDependencies": {
@@ -45,12 +45,17 @@
     "libton-script": "0.12.7",
     "lint-staged": "10.2.11",
     "markdown-toc": "^1.2.0",
-    "mock-fs": "^4.12.0",
+    "mock-fs": "^5.5.0",
     "standard-version": "^9.0.0"
   },
   "dependencies": {
+    "@babel/runtime": "7.11.2",
     "chalk": "^4.1.0",
     "glob": "^7.1.6",
     "precinct": "^6.3.1"
+  },
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=24"
   }
 }
