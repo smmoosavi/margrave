@@ -1,6 +1,10 @@
 language: node_js
 node_js:
   - 24
+before_install:
+  - curl -fsSL https://bun.com/install | bash -s -- "bun-v$(cat .bun-version)"
+  - export PATH="$HOME/.bun/bin:$PATH"
+  - test "$(bun --version)" = "$(cat .bun-version)"
 install:
   - npm install --global codecov pnpm@11.17.0
   - pnpm install --frozen-lockfile
