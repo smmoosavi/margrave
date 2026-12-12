@@ -89,8 +89,6 @@ Available commands:
 
 The build bundles dependencies for Node and adds a Node shebang. The resulting JavaScript file runs without Bun, pnpm, or `node_modules`.
 
-Dependency extraction uses `@babel/parser` with TypeScript syntax support, JSX for `.tsx` files, and a small tree walker. It includes static and type-only imports, re-exports, string-literal dynamic imports, import-equals declarations, and import types, preserving source order and duplicate paths. It does not type-check files or resolve modules. Comments, ordinary strings, computed imports, template-literal imports, empty paths, and ordinary `require()` calls are ignored. Empty files return no dependencies; unreadable files and parse errors return `null`.
-
 ## Releases
 
 GitHub Actions validates every push and pull request on Node 24.1.0, the latest Node 24 release, and Node 26. Pushing a `v*` tag creates a GitHub Release containing the verified CLI and license, after all checks pass. CI does not publish to npm.
