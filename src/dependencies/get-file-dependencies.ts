@@ -5,7 +5,7 @@ import { getAbsoluteFilePath } from '../files/get-absolute-file-path';
 export function getFileDependencies(ctx: FileContext) {
   try {
     return precinct.paperwork(getAbsoluteFilePath(ctx));
-  } catch (e) {
+  } catch {
     return null;
   }
 }

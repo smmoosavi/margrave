@@ -8,7 +8,7 @@ export function logMessages(messages: Message[]) {
     fileMessages.push(message);
     files.set(message.file, fileMessages);
   });
-  Array.from(files.entries()).forEach(([file, fileMessages], index) => {
+  Array.from(files.entries()).forEach(([file, fileMessages]) => {
     console.log(file);
     fileMessages.forEach((message) => {
       logMessage(message);
