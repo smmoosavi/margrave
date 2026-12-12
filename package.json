@@ -15,7 +15,6 @@
   },
   "scripts": {
     "build": "bun run build.ts",
-    "build:doc": "libton-script doc",
     "toc": "markdown-toc -i README.md",
     "test": "node --test \"src/**/*.test.ts\"",
     "lint": "oxlint --deny-warnings",
@@ -25,7 +24,7 @@
     "prepublishOnly": "pnpm validate",
     "release": "standard-version",
     "typecheck": "bun check && bun check -p tsconfig.build.json",
-    "test:cli": "node --test test/cli.test.ts",
+    "test:cli": "node --test test/cli.test.ts test/package.test.ts",
     "prepack": "pnpm build"
   },
   "devDependencies": {
