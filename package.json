@@ -19,9 +19,9 @@
     "toc": "markdown-toc -i README.md",
     "test": "libton-script test --coverage --verbose",
     "lint": "libton-script lint",
-    "format": "libton-script format",
-    "format:check": "libton-script format --check",
-    "validate": "libton-script lint && libton-script format --check && libton-script test --coverage --verbose",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "validate": "pnpm lint && pnpm format:check && pnpm test",
     "prepublishOnly": "pnpm validate && pnpm build",
     "release": "standard-version",
     "prepack": "pnpm build"
