@@ -1,14 +1,17 @@
-import chalk from 'chalk';
+import { styleText } from 'node:util';
 import type { Message } from './message.ts';
 
 export function logMessage(message: Message) {
   switch (message.type) {
     case 'invalid-border-import': {
       console.log(
-        chalk.yellow(
-          `    invalid border import: ${chalk.red.bold(
+        styleText(
+          'yellow',
+          `    invalid border import: ${styleText(
+            ['red', 'bold'],
             message.dependency,
-          )} -> ${chalk.green.bold(
+          )} -> ${styleText(
+            ['green', 'bold'],
             message.correctDependency === null
               ? ' ?'
               : message.correctDependency,
@@ -20,26 +23,30 @@ export function logMessage(message: Message) {
 
     case 'invalid-absolute-import': {
       console.log(
-        chalk.yellow(
-          `    invalid absolute import: ${chalk.red.bold(
+        styleText(
+          'yellow',
+          `    invalid absolute import: ${styleText(
+            ['red', 'bold'],
             message.dependency,
-          )} -> ${chalk.green.bold(message.correctDependency)}`,
+          )} -> ${styleText(['green', 'bold'], message.correctDependency)}`,
         ),
       );
       return;
     }
     case 'invalid-relative-import': {
       console.log(
-        chalk.yellow(
-          `    invalid relative import: ${chalk.red.bold(
+        styleText(
+          'yellow',
+          `    invalid relative import: ${styleText(
+            ['red', 'bold'],
             message.dependency,
-          )} -> ${chalk.green.bold(message.correctDependency)}`,
+          )} -> ${styleText(['green', 'bold'], message.correctDependency)}`,
         ),
       );
       return;
     }
     case 'border-less-file': {
-      console.log(chalk.yellow(`    border-less file`));
+      console.log(styleText('yellow', `    border-less file`));
       return;
     }
   }
