@@ -259,6 +259,18 @@ import './unrelated';
     );
   });
 
+  it('supports decorated class parameters with types and default values', () => {
+    assert.deepEqual(
+      dependencies(`
+import './dep';
+class Example {
+  method(@decorate(import('./decorator')) value: string = '') {}
+}
+`),
+      ['./dep', './decorator'],
+    );
+  });
+
   it('rejects recovered syntax errors alongside parameter decorators', () => {
     assert.equal(
       dependencies(`

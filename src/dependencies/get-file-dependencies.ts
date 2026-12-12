@@ -47,9 +47,15 @@ export function getFileDependencies(ctx: FileContext): string[] | null {
         Array.isArray(node.params)
       ) {
         for (const parameter of node.params) {
-          if (isNode(parameter) && Array.isArray(parameter.decorators)) {
-            for (const decorator of parameter.decorators) {
-              if (isNode(decorator)) parameterDecorators.add(decorator.start);
+          if (!isNode(parameter)) continue;
+          const bindings = [parameter];
+          if (parameter.type === 'AssignmentPattern' && isNode(parameter.left))
+            bindings.push(parameter.left);
+          for (const binding of bindings) {
+            if (Array.isArray(binding.decorators)) {
+              for (const decorator of binding.decorators) {
+                if (isNode(decorator)) parameterDecorators.add(decorator.start);
+              }
             }
           }
         }
