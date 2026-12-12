@@ -83,3 +83,142 @@ const lazy = import('./lazy');
     ]);
   });
 });
+
+describe('dependency syntax', () => {
+  const project = useProject();
+  function dependencies(source: string, extension = 'ts') {
+    const filename = `imports.${extension}`;
+    const nodePath = project({ src: { [filename]: source } });
+    const ctx = getFileContext(
+      getAppContext(nodePath, 'src'),
+      `src/${filename}`,
+    );
+    return getFileDependencies(ctx);
+  }
+
+  for (const extension of ['ts', 'tsx']) {
+    it(`preserves source order and duplicates across dependency forms in .${extension}`, () => {
+      assert.deepEqual(
+        dependencies(
+          `
+import value, { named } from './static';
+import './side-effect';
+import type { Shape } from './types';
+import { type OtherShape } from './inline-types';
+export { value as renamed } from './named-export';
+export * from './star-export';
+export * as namespace from './namespace-export';
+export type { PublicShape } from './type-export';
+export type * from './type-star-export';
+import legacy = require('./legacy');
+import type LegacyShape = require('./legacy-types');
+import alias = namespace.member;
+type Imported = import('./import-type').Shape;
+type Module = typeof import('./typeof-import');
+const load = (arg: import('./parameter').Arg): import('./result').Result => {
+  return import('./dynamic');
+};
+const nested = { [import('./key')]: import('./value') };
+import './static';
+`,
+          extension,
+        ),
+        [
+          './static',
+          './side-effect',
+          './types',
+          './inline-types',
+          './named-export',
+          './star-export',
+          './namespace-export',
+          './type-export',
+          './type-star-export',
+          './legacy',
+          './legacy-types',
+          './import-type',
+          './typeof-import',
+          './parameter',
+          './result',
+          './dynamic',
+          './key',
+          './value',
+          './static',
+        ],
+      );
+    });
+  }
+
+  it('ignores comments, strings, computed imports, and ordinary require calls', () => {
+    assert.deepEqual(
+      dependencies(`
+// import './line-comment';
+/* export * from './block-comment'; */
+const text = "import './string'";
+const template = \`import './template'\`;
+const path = './variable';
+const variable = import(path);
+const computed = import('./prefix/' + path);
+const interpolated = import(\`./prefix/\${path}\`);
+const templateImport = import(\`./constant-template\`);
+const required = require('./commonjs');
+import './real';
+`),
+      ['./real'],
+    );
+  });
+
+  it('parses TypeScript assertions and unresolved types without type checking', () => {
+    assert.deepEqual(
+      dependencies(`
+export { Missing };
+const value: Missing = <Missing>{};
+const identity = <T>(value: T): T => value;
+import './dependency';
+`),
+      ['./dependency'],
+    );
+  });
+
+  it('finds imports nested in JSX expressions', () => {
+    assert.deepEqual(
+      dependencies(
+        `const view = <section title="import './attribute'">{import('./jsx-child')}</section>;`,
+        'tsx',
+      ),
+      ['./jsx-child'],
+    );
+  });
+
+  it('finds imports in decorators, namespaces, and import attributes', () => {
+    assert.deepEqual(
+      dependencies(`
+@decorate(import('./decorator'))
+class Example {}
+namespace Nested {
+  export type Shape = import('./nested-type').Shape;
+}
+import data from './data.json' with { type: 'json' };
+const lazy = import('./lazy.json', { with: { type: 'json' } });
+`),
+      ['./decorator', './nested-type', './data.json', './lazy.json'],
+    );
+  });
+
+  it('keeps top-level returns and ignores empty dependency paths', () => {
+    assert.deepEqual(
+      dependencies(
+        "import ''; const empty = import(''); return import('./return');",
+      ),
+      ['./return'],
+    );
+  });
+
+  for (const extension of ['ts', 'tsx']) {
+    it(`returns null for invalid syntax even after a valid import in .${extension}`, () => {
+      assert.equal(
+        dependencies("import './valid'; const broken = ;", extension),
+        null,
+      );
+    });
+  }
+});

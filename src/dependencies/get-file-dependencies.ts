@@ -1,13 +1,76 @@
 import { readFileSync } from 'node:fs';
-import detective from 'detective-typescript';
+import { parse } from '@babel/parser';
 import type { FileContext } from '../files/file-context.ts';
 import { getAbsoluteFilePath } from '../files/get-absolute-file-path.ts';
+
+type SyntaxNode = {
+  type: string;
+  start: number;
+  [key: string]: unknown;
+};
+
+function isNode(value: unknown): value is SyntaxNode {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'type' in value &&
+    typeof value.type === 'string' &&
+    'start' in value &&
+    typeof value.start === 'number'
+  );
+}
 
 export function getFileDependencies(ctx: FileContext): string[] | null {
   try {
     const path = getAbsoluteFilePath(ctx);
     const source = readFileSync(path, 'utf8');
-    return path.endsWith('.tsx') ? detective.tsx(source) : detective(source);
+    const ast = parse(source, {
+      sourceType: 'module',
+      plugins: path.endsWith('.tsx')
+        ? ['typescript', 'jsx', 'decorators-legacy']
+        : ['typescript', 'decorators-legacy'],
+      createImportExpressions: true,
+      attachComment: false,
+      allowUndeclaredExports: true,
+      allowReturnOutsideFunction: true,
+    });
+    const dependencies: { start: number; path: string }[] = [];
+    function visit(node: SyntaxNode) {
+      let dependency: unknown;
+      switch (node.type) {
+        case 'ImportDeclaration':
+        case 'ExportNamedDeclaration':
+        case 'ExportAllDeclaration':
+        case 'ImportExpression':
+          dependency = node.source;
+          break;
+        case 'TSExternalModuleReference':
+          dependency = node.expression;
+          break;
+        case 'TSImportType':
+          dependency = node.argument;
+          break;
+      }
+      if (
+        isNode(dependency) &&
+        dependency.type === 'StringLiteral' &&
+        typeof dependency.value === 'string' &&
+        dependency.value
+      ) {
+        dependencies.push({ start: dependency.start, path: dependency.value });
+      }
+      for (const child of Object.values(node)) {
+        if (isNode(child)) visit(child);
+        else if (Array.isArray(child)) {
+          for (const element of child) if (isNode(element)) visit(element);
+        }
+      }
+    }
+    if (isNode(ast)) visit(ast);
+    // AST property order can differ from source order (for example, in functions).
+    return dependencies
+      .sort((a, b) => a.start - b.start)
+      .map((dep) => dep.path);
   } catch {
     return null;
   }
