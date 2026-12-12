@@ -233,12 +233,22 @@ const lazy = import('./lazy.json', { with: { type: 'json' } });
 @decorate(import('./before'))
 export class Before {}
 export @decorate(import('./after')) class After {
+  constructor(@decorate(import('./constructor')) public value: string) {}
   method(@decorate(import('./parameter')) value: string) {}
+  #privateMethod(@decorate(import('./private')) value: string) {}
 }
 export default @decorate(import('./default')) class Default {}
 import './unrelated';
 `),
-      ['./before', './after', './parameter', './default', './unrelated'],
+      [
+        './before',
+        './after',
+        './constructor',
+        './parameter',
+        './private',
+        './default',
+        './unrelated',
+      ],
     );
   });
 
@@ -258,6 +268,16 @@ import './dep';
 `),
       null,
     );
+  });
+
+  it('rejects parameter decorators outside class methods', () => {
+    for (const source of [
+      'function foo(@dec x: number) {}',
+      'const object = { method(@dec x: number) {} };',
+      'class A { method(@dec x = function(@bad p: number) {}) {} }',
+    ]) {
+      assert.equal(dependencies(`import './dep'; ${source}`), null);
+    }
   });
 
   for (const extension of ['ts', 'tsx']) {

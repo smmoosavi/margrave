@@ -39,16 +39,21 @@ export function getFileDependencies(ctx: FileContext): string[] | null {
       allowUndeclaredExports: true,
       allowReturnOutsideFunction: true,
     });
-    // TypeScript permits parameter decorators alongside decorators after export.
-    // Babel parses them but reports this error with the modern decorator plugin.
-    if (
-      ast.errors?.some(
-        (error) => error.reasonCode !== 'UnsupportedParameterDecorator',
-      )
-    )
-      return null;
     const dependencies: { start: number; path: string }[] = [];
+    const parameterDecorators = new Set<number>();
     function visit(node: SyntaxNode) {
+      if (
+        (node.type === 'ClassMethod' || node.type === 'ClassPrivateMethod') &&
+        Array.isArray(node.params)
+      ) {
+        for (const parameter of node.params) {
+          if (isNode(parameter) && Array.isArray(parameter.decorators)) {
+            for (const decorator of parameter.decorators) {
+              if (isNode(decorator)) parameterDecorators.add(decorator.start);
+            }
+          }
+        }
+      }
       let dependency: unknown;
       switch (node.type) {
         case 'ImportDeclaration':
@@ -80,6 +85,16 @@ export function getFileDependencies(ctx: FileContext): string[] | null {
       }
     }
     if (isNode(ast)) visit(ast);
+    // TypeScript permits class parameter decorators; Babel reports them as errors
+    // with the modern decorator plugin. Keep rejecting decorators elsewhere.
+    if (
+      ast.errors?.some(
+        (error) =>
+          error.reasonCode !== 'UnsupportedParameterDecorator' ||
+          !parameterDecorators.has(error.pos),
+      )
+    )
+      return null;
     // AST property order can differ from source order (for example, in functions).
     return dependencies
       .sort((a, b) => a.start - b.start)
