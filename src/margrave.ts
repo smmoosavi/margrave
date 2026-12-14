@@ -13,5 +13,7 @@ export function margrave(options: Options) {
   const store = createStore();
   const ctx = getAppContext(nodePath, root);
   loadStore(ctx, store);
-  logMessages(store.getMessages());
+  const messages = store.getMessages();
+  logMessages(messages);
+  return messages.length;
 }

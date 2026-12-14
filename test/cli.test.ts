@@ -50,7 +50,11 @@ type Imported = import('../user/type').Shape;
         },
       });
       assert.ifError(result.error);
-      assert.equal(result.status, 0, result.stderr);
+      assert.equal(
+        result.status,
+        name === 'valid project' ? 0 : 1,
+        result.stderr,
+      );
       assert.equal(result.stderr, '');
       if (name === 'valid project') {
         assert.equal(result.stdout, '0 errors found in 0 files\n');
@@ -82,6 +86,29 @@ type Imported = import('../user/type').Shape;
             '',
           ].join('\n'),
         );
+      }
+    });
+  }
+
+  for (const [args, status] of [
+    [['--max-errors', '5'], 1],
+    [['--max-errors=6'], 0],
+    [['--max-errors', '-1'], 0],
+    [['--max-errors', '-2'], 2],
+    [['--max-errors', '1.5'], 2],
+    [['--max-errors'], 2],
+  ] as const) {
+    it(`exits with ${status} for ${args.join(' ')}`, () => {
+      const result = spawnSync(process.execPath, [bundle, ...args], {
+        cwd: project({ src: tsProject }),
+        encoding: 'utf8',
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status, status, result.stderr);
+      if (status === 2) {
+        assert.match(result.stderr, /--max-errors requires/);
+      } else {
+        assert.match(result.stdout, /6 errors found in 2 files/);
       }
     });
   }

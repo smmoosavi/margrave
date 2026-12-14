@@ -31,7 +31,9 @@ cd path-to-project
 margrave
 ```
 
-The `margrave` command scans TypeScript and TSX files under `src` in the current directory and checks conventions about relative and absolute imports. It prints violations and a summary. For compatibility, reported violations currently do not change the process exit status.
+The `margrave` command scans TypeScript and TSX files under `src` in the current directory and checks conventions about relative and absolute imports. It prints violations and a summary. By default, it exits with status 1 if it finds any errors and 0 otherwise.
+
+Use `--max-errors N` to allow up to N errors (default `0`). For example, `margrave --max-errors 5` fails on six or more errors. Use `--max-errors -1` to report errors without failing. A missing or invalid limit exits with status 2.
 
 File discovery follows Node’s native glob behavior; symlinked subdirectories are skipped.
 
